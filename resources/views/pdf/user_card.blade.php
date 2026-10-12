@@ -377,7 +377,7 @@ $dots = str_repeat('.', 45);
         <p>• Esta tarjeta <strong>no es comprobante de pago</strong>. Solicite siempre su <strong>recibo oficial</strong>.</p>
         <p>• <strong>Conserve su pagaré</strong> hasta la cancelación total del crédito.</p>
         <p>• Respete las fechas de vencimiento.</p>
-        <p>• Canales de contacto: <strong>Giros 0985735174</strong> — <strong>Alias C.I 5339506</strong>.</p>
+        <p>• Canales de contacto: <strong>Alias celular 0971 584 096 (Ueno Bank)</strong> — <strong>Alias cédula 5.329.493 (Banco Familiar)</strong>.</p>
       </div>
 
       <div class="guarantee">
@@ -452,8 +452,8 @@ $dots = str_repeat('.', 45);
 
       <div class="contact">
         <div class="head">Contacto</div>
-        <div class="row"><span>N° para giros:</span> 0985735174</div>
-        <div class="row"><span>Alias:</span> C.I 5339506</div>
+        <div class="row"><span>Alias Ueno Bank:</span> 0971 584 096</div>
+        <div class="row"><span>Alias Banco Familiar:</span> 5.329.493</div>
       </div>
     </div>
   </div>

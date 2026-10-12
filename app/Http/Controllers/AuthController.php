@@ -54,22 +54,24 @@ class AuthController extends Controller
     /**
      * Login user and create token
      *
-     * @param  [string] email
+     * @param  [string] document
      * @param  [string] password
      * @param  [boolean] remember_me
      */
 
     public function login(LoginFormRequest $request)
     {
+        $document = trim($request->document);
 
-        $credentials = request(['email', 'password']);
-        if (!Auth::attempt($credentials)) {
+        // el username del usuario es su documento; se busca tambien en la persona asociada
+        $user = User::where('username', $document)->first()
+            ?? User::whereHas('person', fn ($query) => $query->where('document', $document))->first();
+
+        if (!$user || !Hash::check($request->password, $user->password)) {
             return response()->json([
                 'message' => 'Unauthorized'
             ], 401);
         }
-
-        $user = $request->user();
 
         $expiresAt = $request->remember_me === true ? null : now()->addMinutes(config('sanctum.expiration'));
         $tokenResult = $user->createToken('Personal Access Token', expiresAt: $expiresAt);

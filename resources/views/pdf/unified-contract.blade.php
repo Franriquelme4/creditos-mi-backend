@@ -159,7 +159,7 @@
         </div>
 
         <p>
-            Entre la empresa CRÉDITOS M.I, RUC 7160572-0 constituido en el domicilio en Tte. Victor Manuel Rolón Esq. Presidente Franco, quien en lo sucesivo del presente instrumento se denominará la EMPRESA, por una parte, y por la otra <strong>{{$client->full_name}}</strong> con Cédula de Identidad N°. <strong>{{$client->document}}</strong>,
+            Entre la empresa CRÉDITOS M.I, RUC 5329493-9 constituido en el domicilio en 6 de enero, quien en lo sucesivo del presente instrumento se denominará la EMPRESA, por una parte, y por la otra <strong>{{$client->full_name}}</strong> con Cédula de Identidad N°. <strong>{{$client->document}}</strong>,
             código de cliente N° {{$client->id}}, quien constituye domicilio en la ciudad de {{ $client->city }}, {{ $client->address }} quien en lo sucesivo del presente instrumento se denominará el CLIENTE; ambos mayores de edad, hábiles para contratar y convienen en celebrar el presente CONTRATO PRIVADO DE RECONOCIMIENTO DE,
             que se regirá por las cláusulas y condiciones siguientes:
         </p>
@@ -218,7 +218,7 @@
 
         <p>
             El día {{ \Carbon\Carbon::parse($credit->end_date)->locale('es')->translatedFormat('d \d\e F \d\e Y') }}
-            pagare(mos) solidariamente, libre de gastos y sin protesto a CRÉDITOS M.I o a su orden, en el domicilio de este, en Tte. Victor Manuel Rolón Esq. Presidente Franco,
+            pagare(mos) solidariamente, libre de gastos y sin protesto a CRÉDITOS M.I o a su orden, en el domicilio de este, en 6 de enero,
             la cantidad de GUARANIES {{ $amount_in_words }}. Por igual valor recibido en efectivo a mi(nuestra) entera satisfacción. En caso de que este documento no fuese abonado el día de su
             vencimiento, el (los) deudor(es) se constituirán en mora; y, sin intimación judicial ni extrajudicial de pagos, será aplicado automáticamente un interés moratorio que será calculado
             en base a las tasas máximas de interés activa efectiva establecidas por el Banco Central del Paraguay para créditos de consumo devengadas al mes anterior a

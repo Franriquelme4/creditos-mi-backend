@@ -120,7 +120,7 @@
                         </div>
                         <div>
                             <p class="text-sm font-semibold text-ink-900">Datos para transferencia</p>
-                            <p class="text-xs text-ink-500">Tocá para ver el alias</p>
+                            <p class="text-xs text-ink-500">Tocá para ver los alias</p>
                         </div>
                     </div>
                     <i class="mdi mdi-chevron-down text-2xl text-ink-400 transition-transform group-open:rotate-180"></i>
@@ -130,12 +130,12 @@
                     <div class="rounded-xl border border-gray-200 bg-white p-4">
                         <dl class="space-y-1.5 text-sm">
                             <div class="flex justify-between gap-3">
-                                <dt class="text-ink-500">Alias</dt>
-                                <dd class="font-semibold text-ink-900">C.I 5339506</dd>
+                                <dt class="text-ink-500">Alias celular · Ueno Bank</dt>
+                                <dd class="font-semibold text-ink-900">0971 584 096</dd>
                             </div>
                             <div class="flex justify-between gap-3">
-                                <dt class="text-ink-500">N° para giros</dt>
-                                <dd class="font-semibold text-ink-900">0985735174</dd>
+                                <dt class="text-ink-500">Alias cédula · Banco Familiar</dt>
+                                <dd class="font-semibold text-ink-900">5.329.493</dd>
                             </div>
                         </dl>
                     </div>
