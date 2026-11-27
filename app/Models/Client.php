@@ -9,6 +9,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Client extends Model
 {
+    use \App\Models\Concerns\StableOrder;
+
     use HasFactory;
 
     protected $table = "clients";
@@ -25,6 +27,11 @@ class Client extends Model
         'occupation',
         'location_url',
         'has_informconf',
+    ];
+
+    // Sin este cast MySQL devuelve 0/1 y PostgreSQL true/false.
+    protected $casts = [
+        'has_informconf' => 'boolean',
     ];
 
     /**

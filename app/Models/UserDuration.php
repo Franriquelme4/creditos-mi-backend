@@ -7,6 +7,8 @@ use Illuminate\Database\Eloquent\Model;
 
 class UserDuration extends Model
 {
+    use \App\Models\Concerns\StableOrder;
+
     use HasFactory;
 
     protected $table = "users_durations";

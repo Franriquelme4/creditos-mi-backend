@@ -6,5 +6,7 @@ use OwenIt\Auditing\Contracts\Auditable;
 
 class AuditableModel extends Model implements Auditable
 {
+    use \App\Models\Concerns\StableOrder;
+
     use \OwenIt\Auditing\Auditable;
 }

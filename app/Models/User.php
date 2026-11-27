@@ -15,6 +15,8 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 
 class User extends Authenticatable implements Auditable
 {
+    use \App\Models\Concerns\StableOrder;
+
     use HasApiTokens, HasFactory, Notifiable, HasRoles, SoftDeletes, \OwenIt\Auditing\Auditable;
 
     /**

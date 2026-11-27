@@ -16,6 +16,11 @@ class SalaryType extends AuditableModel
         'is_active',
     ];
 
+    // Sin este cast MySQL devuelve 0/1 y PostgreSQL true/false.
+    protected $casts = [
+        'is_active' => 'boolean',
+    ];
+
     public function salaries(): HasMany
     {
         return $this->hasMany(Salary::class);

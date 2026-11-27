@@ -135,9 +135,12 @@ trait ApiGeneralResponser
         }
 
         if ($exception instanceof QueryException) {
-            $errorCode = $exception->errorInfo[1];
+            $errorCode = $exception->errorInfo[1] ?? null;
+            $sqlState = $exception->errorInfo[0] ?? null;
 
-            if ($errorCode == 1451) {
+            // Fila referenciada por otra tabla: 1451 en MySQL; SQLSTATE 23503 (foreign key)
+            // o 23001 (restrict) en PostgreSQL.
+            if ($errorCode == 1451 || in_array($sqlState, ['23503', '23001'], true)) {
                 return $this->errorResponse(
                   code: 409,
                   message: 'This resource cannot be permanently deleted, it is related to any other resource'

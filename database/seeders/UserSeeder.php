@@ -14,7 +14,13 @@ class UserSeeder extends Seeder
      */
     public function run(): void
     {
-        // agregar el person
+        // La persona se crea solo si falta el usuario: este seeder corre en cada arranque
+        // del contenedor y antes dejaba una persona ADMIN huérfana por ejecución.
+        $usuario = User::where('email', 'admin@gmail.com')->first();
+        if (! is_null($usuario)) {
+            return;
+        }
+
         $person = Person::create([
             'name' => 'ADMIN',
             'last_name' => 'ADMIN',
@@ -23,23 +29,15 @@ class UserSeeder extends Seeder
             'phone' => '123456789',
             'address' => '123456789',
         ]);
-        $users = [
-            [
-                'email' => 'admin@gmail.com',
-                'username' => 'admin',
-                'password' => bcrypt('123123'),
-                'name' => 'ADMIN',
-                'person_id' => $person->id
-            ],
-        ];
 
-        foreach ($users as $user) {
-            $usuario = User::where('email', $user['email'])->first();
-            if (is_null($usuario)) {
-                $usuario = User::create($user);
-                $usuario->refresh();
-                $usuario->assignRole('admin');
-            }
-        }
+        $usuario = User::create([
+            'email' => 'admin@gmail.com',
+            'username' => 'admin',
+            'password' => bcrypt('123123'),
+            'name' => 'ADMIN',
+            'person_id' => $person->id,
+        ]);
+        $usuario->refresh();
+        $usuario->assignRole('admin');
     }
 }

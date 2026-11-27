@@ -9,6 +9,8 @@ use Illuminate\Support\Facades\Storage;
 
 class Attachment extends Model
 {
+    use \App\Models\Concerns\StableOrder;
+
     use HasFactory;
 
     protected $fillable = [

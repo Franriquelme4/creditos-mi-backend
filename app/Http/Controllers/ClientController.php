@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Helpers\SearchHelper;
 use App\Models\Client;
 use App\Models\Attachment;
 use App\Models\Status;
@@ -182,10 +183,10 @@ class ClientController extends Controller
         // Aplicar búsqueda por nombre o apellido del cliente
         if (!empty($search)) {
             $query->where(function ($q) use ($search) {
-                $q->where('name', 'like', "%{$search}%")
-                  ->orWhere('last_name', 'like', "%{$search}%")
-                  ->orWhere(DB::raw("CONCAT(name, ' ', last_name)"), 'like', "%{$search}%")
-                  ->orWhere('document', 'like', "%{$search}%");
+                SearchHelper::whereContains($q, 'name', "%{$search}%");
+                SearchHelper::orWhereContains($q, 'last_name', "%{$search}%");
+                SearchHelper::orWhereContains($q, DB::raw("CONCAT(name, ' ', last_name)"), "%{$search}%");
+                SearchHelper::orWhereContains($q, 'document', "%{$search}%");
             });
         }
 
@@ -337,10 +338,10 @@ class ClientController extends Controller
         // Aplicar búsqueda por nombre, apellido o documento del cliente
         if (!empty($search)) {
             $query->where(function ($q) use ($search) {
-                $q->where('name', 'like', "%{$search}%")
-                  ->orWhere('last_name', 'like', "%{$search}%")
-                  ->orWhere(DB::raw("CONCAT(name, ' ', last_name)"), 'like', "%{$search}%")
-                  ->orWhere('document', 'like', "%{$search}%");
+                SearchHelper::whereContains($q, 'name', "%{$search}%");
+                SearchHelper::orWhereContains($q, 'last_name', "%{$search}%");
+                SearchHelper::orWhereContains($q, DB::raw("CONCAT(name, ' ', last_name)"), "%{$search}%");
+                SearchHelper::orWhereContains($q, 'document', "%{$search}%");
             });
         }
 

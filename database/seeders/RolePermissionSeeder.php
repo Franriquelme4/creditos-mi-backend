@@ -53,7 +53,9 @@ class RolePermissionSeeder extends Seeder
             ]
         );
 
-        Permission::upsert($permissions, ['name', 'module']);
+        // El índice único real es (name, guard_name). MySQL ignora este argumento,
+        // pero PostgreSQL exige que coincida con un índice único existente.
+        Permission::upsert($permissions, ['name', 'guard_name']);
 
         // ponytail: `history` se separó en paymentHistory + transactionHistory.
         // Se borra el viejo para que no quede un módulo muerto en el ABM de roles;
@@ -66,7 +68,7 @@ class RolePermissionSeeder extends Seeder
             $this->getRoleArray('supervisor', 'Supervisor'),
         ];
 
-        Role::upsert($roles, ['name']);
+        Role::upsert($roles, ['name', 'guard_name']);
 
         $allPermissions = Permission::all();
         $adminRole = Role::where('name', 'admin')->first();

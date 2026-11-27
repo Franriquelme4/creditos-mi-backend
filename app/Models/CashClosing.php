@@ -9,6 +9,8 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class CashClosing extends Model
 {
+    use \App\Models\Concerns\StableOrder;
+
     use HasFactory;
 
     protected $fillable = [

@@ -238,7 +238,7 @@ class PaymentController extends Controller
                     $query->where('payment_date', '>=', $startOfMonth);
                 }
             ], 'amount')
-            ->having('total_payments', '>', 0) // Solo usuarios con al menos un pago
+            ->has('payments') // Solo usuarios con al menos un pago (HAVING sobre un alias no es válido en PostgreSQL)
             ->orderBy('total_payments', 'desc')
             ->get();
 

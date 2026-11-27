@@ -2,6 +2,7 @@
 
 namespace App\Filters;
 
+use App\Helpers\SearchHelper;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Database\Eloquent\Builder;
 
@@ -35,10 +36,10 @@ class ByColumn extends BaseFilter
                         $columnName = end($relationColumnExplode);
 
                         $q->orWhereHas($relationName, function ($join) use ($columnName, $searchText) {
-                            $join->where($columnName, 'LIKE', $searchText);
+                            SearchHelper::whereContains($join, $columnName, $searchText);
                         });
                     } elseif ($this->columnExists($q, $searchColumn)) {
-                        $q->orWhere($table . '.' . $searchColumn, 'LIKE', $searchText);
+                        SearchHelper::orWhereContains($q, $table . '.' . $searchColumn, $searchText);
                     }
                 }
             });
@@ -57,15 +58,15 @@ class ByColumn extends BaseFilter
 
             foreach ($columns as $searchColumn) {
                 if ($this->columnExists($q, $searchColumn)) {
-                    $q->orWhere($searchColumn, 'LIKE', $searchText);
+                    SearchHelper::orWhereContains($q, $searchColumn, $searchText);
                 } elseif (strpos($searchColumn, '->')) {
                     $columnExplode = explode(' as ', $searchColumn);
                     $column = $columnExplode[0];
-                    $q->orWhere($column, 'LIKE', $searchText);
+                    SearchHelper::orWhereContains($q, $column, $searchText);
                 } else {
                     $columnExplode = explode(' as ', $searchColumn);
                     $column = $columnExplode[0];
-                    $q->orWhere(DB::raw($column), 'LIKE', $searchText);
+                    SearchHelper::orWhereContains($q, DB::raw($column), $searchText);
                 }
             }
         });

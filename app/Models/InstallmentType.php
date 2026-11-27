@@ -8,6 +8,8 @@ use Illuminate\Database\Eloquent\Model;
 
 class InstallmentType extends Model
 {
+    use \App\Models\Concerns\StableOrder;
+
     use HasFactory;
 
     protected $table = "installment_types";

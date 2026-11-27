@@ -12,6 +12,8 @@ use App\Models\CashClosing;
 
 class CashBox extends Model
 {
+    use \App\Models\Concerns\StableOrder;
+
     use HasFactory;
 
     protected static function booted(): void

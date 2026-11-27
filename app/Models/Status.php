@@ -7,6 +7,8 @@ use Illuminate\Database\Eloquent\Model;
 
 class Status extends Model
 {
+    use \App\Models\Concerns\StableOrder;
+
     use HasFactory;
 
     protected $table = "status";
