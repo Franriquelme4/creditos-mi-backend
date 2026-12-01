@@ -28,16 +28,34 @@ class GenericFilter extends BaseFilter
                 $query->whereHas($relationName, function ($relationQuery) use ($relationColumn, $value, $relationName) {
                     $tableName = $relationQuery->getModel()->getTable();
                     $qualifiedColumnName = "{$tableName}.{$relationColumn}";
-                    $relationQuery->where($qualifiedColumnName, $value);
+                    $this->whereEquals($relationQuery, $qualifiedColumnName, $value);
                 });
             } elseif ($this->columnExists($query, $filterColumn)) {
                 $tableName = $query->getModel()->getTable();
                 $qualifiedColumnName = "{$tableName}.{$filterColumn}";
-                $query->where($qualifiedColumnName, $value);
+                $this->whereEquals($query, $qualifiedColumnName, $value);
             }
         }
 
         return $next($query);
+    }
+
+    /**
+     * Igualdad como la hacía MySQL: los textos se comparan sin distinguir mayúsculas ni acentos
+     * ("asuncion" encuentra "Asunción") y un texto contra una columna numérica no da error,
+     * simplemente no encuentra nada. En PostgreSQL eso hay que pedirlo de forma explícita.
+     */
+    protected function whereEquals($query, string $column, $value): void
+    {
+        if (is_string($value) && $value !== '' && ! is_numeric($value)
+            && $query->getConnection()->getDriverName() === 'pgsql') {
+            $wrapped = $query->getGrammar()->wrap($column);
+            $query->whereRaw("lower(unaccent(({$wrapped})::text)) = lower(unaccent(?))", [$value]);
+
+            return;
+        }
+
+        $query->where($column, $value);
     }
 
     protected function extractRelationName(array $relationParts): string

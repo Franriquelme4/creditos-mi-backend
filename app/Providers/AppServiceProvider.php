@@ -13,6 +13,9 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
+        // Validaciones unique/exists sin distinguir mayúsculas también en PostgreSQL.
+        $this->app->extend('validation.presence', fn ($verifier, $app) => new \App\Database\CaseInsensitivePresenceVerifier($app['db']));
+
         //
     }
 
